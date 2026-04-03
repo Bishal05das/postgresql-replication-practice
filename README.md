@@ -76,6 +76,8 @@ docker run --rm \
   "
 ```
 ##  Give replica a custom name
+
+```bash
 docker run --rm \
   --network pg-replication-lab_default \
   -v replica_data:/var/lib/postgresql/data \
@@ -83,12 +85,22 @@ docker run --rm \
   bash -c "
     echo \"primary_conninfo = 'host=pg-primary port=5432 user=replicator password=replpass application_name=replica1'\" >> /var/lib/postgresql/data/postgresql.auto.conf
   "
-
+```
 ### What this does:
 
 * Copies a **consistent snapshot** of the primary
 * Streams required WAL (`-Xs`)
+* Shows progress (-P)
 * Automatically configures standby (`-R`)
+
+👉 This does 2 things automatically:
+
+Creates:
+standby.signal
+Writes connection config:
+primary_conninfo = 'host=pg-primary user=replicator password=replpass'
+
+👉 This turns it into a replica automatically
 
 ---
 
